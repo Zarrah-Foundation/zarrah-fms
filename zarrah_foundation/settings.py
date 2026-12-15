@@ -18,6 +18,7 @@ env = environ.Env(
     SECURE_HSTS_INCLUDE_SUBDOMAINS=(bool, True),
     SECURE_HSTS_PRELOAD=(bool, False),
     ALLOW_MOCK_AUTOPAY_WHEN_DEBUG_FALSE=(bool, False),
+    CONTACT_CAPTCHA_ENABLED=(bool, False),
     SMTP_USE_TLS=(bool, True),
     SMTP_USE_SSL=(bool, False),
 )
@@ -229,6 +230,18 @@ if EMAIL_USE_SSL and EMAIL_USE_TLS:
 EMAIL_TIMEOUT = env.int("SMTP_TIMEOUT", default=20)
 DEFAULT_FROM_EMAIL = env("SMTP_FROM", default="noreply@zarrah.org")
 ADMIN_EMAIL = env("ADMIN_EMAIL", default="admin@zarrah.org")
+
+# Contact-form CAPTCHA (Google reCAPTCHA v2 checkbox). Keys are server
+# environment only. When enabled without both keys, contact submissions
+# fail closed instead of silently accepting unprotected messages.
+CONTACT_CAPTCHA_ENABLED = env("CONTACT_CAPTCHA_ENABLED")
+RECAPTCHA_SITE_KEY = env("RECAPTCHA_SITE_KEY", default="")
+RECAPTCHA_SECRET_KEY = env("RECAPTCHA_SECRET_KEY", default="")
+RECAPTCHA_VERIFY_URL = env(
+    "RECAPTCHA_VERIFY_URL",
+    default="https://www.google.com/recaptcha/api/siteverify",
+)
+RECAPTCHA_VERIFY_TIMEOUT = env.int("RECAPTCHA_VERIFY_TIMEOUT", default=5)
 
 SSLCOMMERZ_STORE_ID = env("SSLCOMMERZ_STORE_ID", default="")
 SSLCOMMERZ_STORE_PASSWORD = env("SSLCOMMERZ_STORE_PASSWORD", default="")

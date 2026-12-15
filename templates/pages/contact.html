@@ -117,6 +117,11 @@
       <form method="post" class="card space-y-4 h-fit">
         {% csrf_token %}
         <h2 class="text-lg font-bold text-ink">{% zf_label "Send Message" %}</h2>
+        {% if form.non_field_errors %}
+        <div class="rounded-card border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+        {% endif %}
         {% for field in form %}
         <div>
           <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
@@ -124,6 +129,16 @@
           {% if field.errors %}<p class="mt-1 text-sm text-red-600">{{ field.errors|striptags }}</p>{% endif %}
         </div>
         {% endfor %}
+        {% if contact_captcha_site_key %}
+        <div>
+          <div class="g-recaptcha" data-sitekey="{{ contact_captcha_site_key }}"></div>
+          <script src="https://www.google.com/recaptcha/api.js?hl={{ contact_captcha_language }}" async defer></script>
+        </div>
+        {% elif contact_captcha_unavailable %}
+        <p class="rounded-card border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800" role="alert">
+          {% zf_label "Verification is currently unavailable. Please try again later or contact us by email." %}
+        </p>
+        {% endif %}
         <p class="text-xs text-ink-light">{% zf_label "We use the details you send only to respond to this enquiry." %}</p>
         <button type="submit" class="btn-primary">{% zf_label "Submit" %}</button>
       </form>

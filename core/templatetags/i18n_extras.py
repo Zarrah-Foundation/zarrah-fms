@@ -535,6 +535,14 @@ _ZF_LABELS = {
         "Map location will appear here once configured in Site Settings.",
         "সাইট সেটিংসে নির্ধারণ করা হলে এখানে মানচিত্র দেখা যাবে।",
     ),
+    "Please complete the verification and try again.": (
+        "Please complete the verification and try again.",
+        "অনুগ্রহ করে যাচাই সম্পন্ন করে আবার চেষ্টা করুন।",
+    ),
+    "Verification is currently unavailable. Please try again later or contact us by email.": (
+        "Verification is currently unavailable. Please try again later or contact us by email.",
+        "যাচাই বর্তমানে পাওয়া যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন অথবা ইমেইলে যোগাযোগ করুন।",
+    ),
     "We use the details you send only to respond to this enquiry.": (
         "We use the details you send only to respond to this enquiry.",
         "আপনার পাঠানো তথ্য শুধু এই জিজ্ঞাসার উত্তর দিতে ব্যবহার করা হয়।",

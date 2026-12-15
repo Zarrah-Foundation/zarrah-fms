@@ -2,6 +2,13 @@ from django.contrib import messages
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import FormView, TemplateView
 
+from core.captcha import (
+    client_ip,
+    contact_captcha_configured,
+    contact_captcha_enabled,
+    contact_captcha_site_key,
+    verify_contact_captcha,
+)
 from core.maps import resolve_maps_embed_url
 from pages import about_data, constitution_data, privacy_data, terms_data
 from pages.forms import ContactForm, VolunteerForm
@@ -95,9 +102,36 @@ class ContactView(FormView):
             office = PRINCIPAL_OFFICE_BN if lang_bn else PRINCIPAL_OFFICE_EN
         context["contact_office"] = office
         context["contact_office_lang"] = "bn" if lang_bn else "en"
+        captcha_enabled = contact_captcha_enabled()
+        captcha_configured = contact_captcha_configured()
+        context["contact_captcha_enabled"] = captcha_enabled
+        context["contact_captcha_site_key"] = (
+            contact_captcha_site_key() if captcha_enabled and captcha_configured else ""
+        )
+        context["contact_captcha_unavailable"] = captcha_enabled and not captcha_configured
+        context["contact_captcha_language"] = "bn" if lang_bn else "en"
         return context
 
     def form_valid(self, form):
+        if contact_captcha_enabled():
+            from core.templatetags.i18n_extras import zf_text
+
+            if not contact_captcha_configured():
+                form.add_error(
+                    None,
+                    zf_text(
+                        "Verification is currently unavailable. "
+                        "Please try again later or contact us by email."
+                    ),
+                )
+                return self.form_invalid(form)
+            token = self.request.POST.get("g-recaptcha-response", "")
+            if not verify_contact_captcha(token, remote_ip=client_ip(self.request)):
+                form.add_error(
+                    None,
+                    zf_text("Please complete the verification and try again."),
+                )
+                return self.form_invalid(form)
         form.send_email()
         data = form.cleaned_data
         try:

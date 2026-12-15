@@ -225,6 +225,30 @@ Optional dry-run: `python manage.py send_meeting_reminders --dry-run`
 
 Do not invent a second scheduler (Celery/Redis are out of scope for this deployment).
 
+## 7c. Contact-form CAPTCHA (Google reCAPTCHA v2)
+
+The public contact form supports Google reCAPTCHA v2 ("I'm not a robot"
+checkbox), verified server-side before any email is sent or message saved.
+
+1. Register `zarrah.org` and `www.zarrah.org` in the Google reCAPTCHA admin
+   console as a v2 checkbox site.
+2. Put the keys in the server environment / `.env` only — never in Git or
+   the database:
+
+```bash
+CONTACT_CAPTCHA_ENABLED=True
+RECAPTCHA_SITE_KEY=...
+RECAPTCHA_SECRET_KEY=...
+```
+
+3. Restart the Passenger app and submit the contact form once with the
+   checkbox completed and once without it. Without a completed checkbox,
+   nothing must be saved or emailed.
+
+If CAPTCHA is enabled but either key is missing, submissions fail closed
+with a "verification unavailable" message instead of accepting unprotected
+messages. Leave `CONTACT_CAPTCHA_ENABLED=False` only until the keys are set.
+
 ## 8. Governance document dependencies
 
 `requirements.txt` already includes:

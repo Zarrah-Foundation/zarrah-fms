@@ -31,8 +31,8 @@ REGISTRATION = {
     "act_bn": "সোসাইটি নিবন্ধন আইন, ১৮৬০ (১৮৬০ সালের ২১ নং আইন)",
     "act_en": "The Societies Registration Act, 1860 (Act No. XXI of 1860)",
     "number": "S-15000/2026",
-    "date_bn": "০২ জুলাই ২০২৬",
-    "date_en": "02 July 2026",
+    "date_bn": "০২ জুলাই, ২০২৬",
+    "date_en": "02 July, 2026",
 }
 
 HERO = {
@@ -1027,15 +1027,14 @@ def resolve_registration():
     reg = copy.deepcopy(REGISTRATION)
     try:
         from core.models import SiteSettings
-        from django.utils.formats import date_format
+        from core.localized_dates import format_long_date
 
         settings = SiteSettings.load()
         if settings.registration_number:
             reg["number"] = settings.registration_number
         if settings.registration_date:
-            formatted = date_format(settings.registration_date, "j F Y")
-            reg["date_en"] = formatted
-            reg["date_bn"] = formatted
+            reg["date_en"] = format_long_date(settings.registration_date, "en")
+            reg["date_bn"] = format_long_date(settings.registration_date, "bn")
     except Exception:
         pass
     return reg

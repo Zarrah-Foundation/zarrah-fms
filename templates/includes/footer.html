@@ -27,7 +27,7 @@
           {% if site_settings.registration_date %}
           <li>
             <span class="text-white/90">{% zf_label "Registration Date" %}:</span>
-            {{ site_settings.registration_date|date:"j F Y" }}
+            {{ site_settings.registration_date|long_date }}
           </li>
           {% endif %}
         </ul>

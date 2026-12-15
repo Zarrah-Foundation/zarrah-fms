@@ -17,6 +17,8 @@ from django import template
 from django.utils.html import format_html
 from django.utils.translation import get_language
 
+from core.localized_dates import format_long_date
+
 register = template.Library()
 
 
@@ -68,6 +70,12 @@ def _lang_span(value, lang):
     if value in (None, ""):
         return ""
     return format_html('<span lang="{}">{}</span>', lang, value)
+
+
+@register.filter(name="long_date")
+def long_date(value):
+    """Registration-style date: 02 July, 2026 / ০২ জুলাই, ২০২৬."""
+    return format_long_date(value)
 
 
 @register.filter(name="lang_en", is_safe=True)

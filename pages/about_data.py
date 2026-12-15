@@ -362,7 +362,7 @@ def resolve_registration_info():
 
     reg = copy.deepcopy(REGISTRATION_INFO)
     try:
-        from django.utils.formats import date_format
+        from core.localized_dates import format_long_date
 
         from core.models import SiteSettings
 
@@ -374,14 +374,15 @@ def resolve_registration_info():
                     row["value_en"] = settings.registration_number
                     row["value_bn"] = settings.registration_number
         if settings.registration_date:
-            formatted = date_format(settings.registration_date, "j F Y")
-            reg["date_en"] = formatted
-            reg["date_bn"] = formatted
+            formatted_en = format_long_date(settings.registration_date, "en")
+            formatted_bn = format_long_date(settings.registration_date, "bn")
+            reg["date_en"] = formatted_en
+            reg["date_bn"] = formatted_bn
             reg["date"] = settings.registration_date
             for row in reg["rows"]:
                 if row.get("label_en") == "Registered On":
-                    row["value_en"] = formatted
-                    row["value_bn"] = formatted
+                    row["value_en"] = formatted_en
+                    row["value_bn"] = formatted_bn
         address_en = (settings.address_en or "").strip() or PRINCIPAL_OFFICE_EN.replace("\n", " ")
         address_bn = (settings.address_bn or "").strip() or PRINCIPAL_OFFICE_BN.replace("\n", " ")
         for row in reg["rows"]:

@@ -78,7 +78,7 @@
       <h2 class="mb-4 text-h4">{% trans "Participants" %}</h2>
       <div class="table-wrap overflow-x-auto">
       <table class="dash-table">
-        <thead><tr><th>{% trans "Member" %}</th><th>{% trans "Position" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+        <thead><tr><th scope="col">{% trans "Member" %}</th><th scope="col">{% trans "Position" %}</th><th scope="col">{% trans "Status" %}</th><th scope="col"></th></tr></thead>
         <tbody>
           {% for p in participants %}
           <tr>
@@ -135,7 +135,7 @@
     <div class="card-flat">
       <h2 class="mb-4 text-h4">{% trans "Guests" %}</h2>
       <table class="dash-table">
-        <thead><tr><th>{% trans "Name" %}</th><th>{% trans "Organization" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+        <thead><tr><th scope="col">{% trans "Name" %}</th><th scope="col">{% trans "Organization" %}</th><th scope="col">{% trans "Status" %}</th><th scope="col"></th></tr></thead>
         <tbody>
           {% for g in guests %}
           <tr>
@@ -219,7 +219,7 @@
     <div class="card-flat">
       <h2 class="mb-4 text-h4">{% trans "Resolutions" %}</h2>
       <table class="dash-table">
-        <thead><tr><th>{% trans "ID" %}</th><th>{% trans "Title" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+        <thead><tr><th scope="col">{% trans "ID" %}</th><th scope="col">{% trans "Title" %}</th><th scope="col">{% trans "Status" %}</th><th scope="col"></th></tr></thead>
         <tbody>
           {% for r in resolutions %}
           <tr>

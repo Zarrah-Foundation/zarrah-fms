@@ -45,7 +45,7 @@
 
   {# ===== Mobile drawer ===== #}
   <div id="dash-drawer-backdrop" class="drawer-backdrop" hidden></div>
-  <aside id="dash-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{% trans 'Dashboard menu' %}" tabindex="-1">
+  <aside id="dash-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="{% trans 'Dashboard menu' %}" tabindex="-1">
     <div class="drawer-header">
       <a href="{% url 'dashboard' %}" class="flex items-center gap-2.5">
         <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white"><i class="bi bi-heart-fill"></i></span>
@@ -77,7 +77,7 @@
         {% include "dashboard/includes/_notification_bell.html" %}
 
         <div class="relative">
-          <button type="button" class="dash-icon-btn" data-dropdown-toggle="user-menu" aria-haspopup="true" aria-expanded="false" aria-label="{% trans 'Account menu' %}">
+          <button type="button" class="dash-icon-btn" data-dropdown-toggle="user-menu" aria-controls="user-menu" aria-haspopup="true" aria-expanded="false" aria-label="{% trans 'Account menu' %}">
             <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary-dark">{{ user.name|default:user.email|slice:":1"|upper }}</span>
           </button>
           <div id="user-menu" data-dropdown-menu class="dash-menu" hidden>
@@ -106,7 +106,7 @@
     </div>
     {% endif %}
 
-    <main id="dash-main" class="dash-content">
+    <main id="dash-main" class="dash-content" tabindex="-1">
       {% block dashboard_content %}{% endblock %}
     </main>
   </div>

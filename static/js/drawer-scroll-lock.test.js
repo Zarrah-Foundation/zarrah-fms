@@ -36,7 +36,7 @@ function loadApi(locationHref) {
     window: null,
     globalThis: null,
     document: {
-      documentElement: { scrollTop: 0 },
+      documentElement: { scrollTop: 0, style: {} },
       body: {
         classList: {
           add: function (c) {
@@ -53,6 +53,8 @@ function loadApi(locationHref) {
       },
     },
     location: new URL(locationHref),
+    URL: URL,
+    requestAnimationFrame: function (cb) { cb(); return 1; },
     scrollY: scrollY,
     pageYOffset: scrollY,
     scrollTo: function (x, y) {

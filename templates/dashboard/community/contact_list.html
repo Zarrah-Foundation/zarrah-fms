@@ -13,7 +13,7 @@
 </div>
 
 <form method="get" class="dash-toolbar">
-  <input type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Name, email, subject…' %}" class="dash-search">
+  <input type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Name, email, subject…' %}" class="dash-search" aria-label="{% trans 'Search' %}">
   <label class="inline-flex items-center gap-2 text-sm text-ink-light">
     <input type="checkbox" name="unread" value="1" class="form-checkbox" onchange="this.form.submit()" {% if unread %}checked{% endif %}>
     {% trans "Unread only" %}
@@ -27,10 +27,10 @@
   <table class="table">
     <thead>
       <tr>
-        <th>{% trans "Subject" %}</th>
-        <th>{% trans "From" %}</th>
-        <th>{% trans "Received" %}</th>
-        <th class="text-right">{% trans "Actions" %}</th>
+        <th scope="col">{% trans "Subject" %}</th>
+        <th scope="col">{% trans "From" %}</th>
+        <th scope="col">{% trans "Received" %}</th>
+        <th scope="col" class="text-right">{% trans "Actions" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -39,7 +39,7 @@
         <td>{% if not m.is_read %}<span class="mr-1 inline-block h-2 w-2 rounded-full bg-info align-middle"></span>{% endif %}{{ m.subject }}</td>
         <td>{{ m.name }} <span class="text-ink-light">&lt;{{ m.email }}&gt;</span></td>
         <td>{{ m.created_at|date:"M d, Y" }}</td>
-        <td class="text-right"><a href="{% url 'dashboard-contact-message-detail' m.pk %}" class="dash-icon-btn" title="{% trans 'View' %}"><i class="bi bi-eye"></i></a></td>
+        <td class="text-right"><a href="{% url 'dashboard-contact-message-detail' m.pk %}" class="dash-icon-btn" title="{% trans 'View' %}" aria-label="{% trans 'View' %}"><i class="bi bi-eye"></i></a></td>
       </tr>
       {% endfor %}
     </tbody>

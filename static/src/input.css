@@ -165,7 +165,7 @@
     @apply btn bg-transparent text-ink hover:bg-primary/5;
   }
   .btn-sm {
-    @apply px-4 py-2 text-sm;
+    @apply min-h-[44px] px-4 py-2 text-sm;
   }
 
   /* Cards */
@@ -357,6 +357,27 @@
     @apply border-b-0;
   }
 
+  /* Dashboard tables: same treatment as .table (class was used in
+     templates but never defined, so those tables rendered unstyled). */
+  .dash-table {
+    @apply w-full border-collapse text-sm;
+  }
+  .dash-table thead {
+    @apply bg-canvas;
+  }
+  .dash-table th {
+    @apply whitespace-nowrap border-b border-border px-4 py-3 text-left font-semibold text-ink;
+  }
+  .dash-table td {
+    @apply border-b border-border px-4 py-3 text-ink;
+  }
+  .dash-table tbody tr:hover {
+    @apply bg-primary/[0.03];
+  }
+  .dash-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
   .fee-resizable-table {
     table-layout: fixed;
     min-width: 960px;
@@ -433,8 +454,11 @@
   }
   .drawer-panel {
     @apply fixed inset-y-0 left-0 z-50 flex w-[85%] max-w-[340px] -translate-x-full flex-col overflow-y-auto bg-surface shadow-soft-lg transition-transform duration-300;
-    /* Closed drawer must not intercept clicks on main content (a11y tree still lists it). */
+    /* Closed drawer must not intercept clicks, keyboard focus or
+       screen-reader navigation on main content. */
     pointer-events: none;
+    visibility: hidden;
+    transition: transform 300ms ease, visibility 0s linear 300ms;
   }
   .drawer-panel:focus {
     outline: none;
@@ -442,6 +466,8 @@
   .drawer-panel-open {
     @apply translate-x-0;
     pointer-events: auto;
+    visibility: visible;
+    transition: transform 300ms ease, visibility 0s;
   }
   .drawer-header {
     @apply flex items-center justify-between border-b border-border/60 p-5;
@@ -782,7 +808,7 @@
     @apply flex-1 px-4 py-6 sm:px-6 lg:px-8;
   }
   .dash-icon-btn {
-    @apply relative flex h-10 w-10 items-center justify-center rounded-full text-ink-light transition-colors duration-200 hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40;
+    @apply relative flex h-11 w-11 items-center justify-center rounded-full text-ink-light transition-colors duration-200 hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40;
   }
   .dash-badge-count {
     @apply absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold leading-none text-white;
@@ -849,7 +875,7 @@
     @apply mt-6 flex flex-wrap items-center justify-center gap-1;
   }
   .dash-page-link {
-    @apply flex h-9 min-w-[36px] items-center justify-center rounded-lg border border-border bg-surface px-3 text-sm font-medium text-ink transition-colors hover:border-primary hover:text-primary;
+    @apply flex h-11 min-w-[44px] items-center justify-center rounded-lg border border-border bg-surface px-3 text-sm font-medium text-ink transition-colors hover:border-primary hover:text-primary;
   }
   .dash-page-link-active {
     @apply border-primary bg-primary text-white hover:text-white;
@@ -921,7 +947,7 @@
     @apply max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-white md:text-5xl lg:text-[3.25rem];
   }
   .zf-hero__lead {
-    @apply max-w-2xl text-base leading-relaxed text-white/88 md:text-lg;
+    @apply max-w-2xl text-base leading-relaxed text-white/90 md:text-lg;
   }
   .zf-hero__actions {
     @apply mt-2 flex flex-wrap items-center justify-center gap-3;
@@ -1145,7 +1171,7 @@
     @apply text-white;
   }
   .zf-cta-panel__lead {
-    @apply mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/88;
+    @apply mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/90;
   }
   .zf-cta-panel__actions {
     @apply mt-7 flex flex-wrap items-center justify-center gap-3;

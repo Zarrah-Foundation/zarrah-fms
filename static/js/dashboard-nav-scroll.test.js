@@ -143,6 +143,7 @@ function loadApi(sessionStorage, containers) {
           return {
             removeAttribute: function () {},
             setAttribute: function () {},
+            addEventListener: function () {},
             classList: { add: function () {}, remove: function () {} },
           };
         }

@@ -14,7 +14,7 @@
   <div class="flex items-center gap-2">
     {% if can_reset %}<a href="{% url 'dashboard-user-reset-password' target_user.pk %}" class="btn-secondary btn-sm"><i class="bi bi-key"></i>{% trans "Reset password" %}</a>{% endif %}
     {% if can_deactivate %}
-    <form method="post" action="{% url 'dashboard-user-toggle-active' target_user.pk %}">
+    <form method="post" action="{% url 'dashboard-user-toggle-active' target_user.pk %}"{% if target_user.is_active_member %} onsubmit="return confirm('{% trans "Deactivate this user?" %}');"{% endif %}>
       {% csrf_token %}
       {% if target_user.is_active_member %}
       <button type="submit" class="btn-danger btn-sm"><i class="bi bi-person-x"></i>{% trans "Deactivate" %}</button>
@@ -31,7 +31,7 @@
   <div class="lg:col-span-2">
     <form method="post" class="card-flat space-y-5">
       {% csrf_token %}
-      {% if form.non_field_errors %}<div class="alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      {% if form.non_field_errors %}<div class="alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
       <div class="dash-form-grid">
         {% for field in form %}
         {% include "dashboard/includes/_form_field.html" with field=field %}

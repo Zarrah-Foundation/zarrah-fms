@@ -24,14 +24,14 @@
 {% endif %}
 
 <form method="get" class="mb-6 flex flex-wrap gap-3">
-  <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search donor…' %}" class="form-input max-w-xs">
-  <select name="status" class="form-input max-w-xs">
+  <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search donor…' %}" class="form-input max-w-xs" aria-label="{% trans 'Search' %}">
+  <select name="status" class="form-input max-w-xs" aria-label="{% trans 'Filter by status' %}">
     <option value="">{% trans "All statuses" %}</option>
     {% for value, label in status_choices %}
     <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
     {% endfor %}
   </select>
-  <select name="provider" class="form-input max-w-xs">
+  <select name="provider" class="form-input max-w-xs" aria-label="{% trans 'Filter by provider' %}">
     <option value="">{% trans "All providers" %}</option>
     <option value="SSLCOMMERZ" {% if provider_filter == "SSLCOMMERZ" %}selected{% endif %}>SSLCommerz</option>
   </select>
@@ -42,13 +42,13 @@
   <table class="dash-table">
     <thead>
       <tr>
-        <th>{% trans "Donor" %}</th>
-        <th>{% trans "Amount" %}</th>
-        <th>{% trans "Status" %}</th>
-        <th>{% trans "Provider" %}</th>
-        <th>{% trans "Next billing" %}</th>
-        <th>{% trans "Failures" %}</th>
-        <th></th>
+        <th scope="col">{% trans "Donor" %}</th>
+        <th scope="col">{% trans "Amount" %}</th>
+        <th scope="col">{% trans "Status" %}</th>
+        <th scope="col">{% trans "Provider" %}</th>
+        <th scope="col">{% trans "Next billing" %}</th>
+        <th scope="col">{% trans "Failures" %}</th>
+        <th scope="col"></th>
       </tr>
     </thead>
     <tbody>

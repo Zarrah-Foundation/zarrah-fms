@@ -4,23 +4,23 @@ existing query-string filters (except `page`).{% endcomment %}
 {% if page_obj.paginator.num_pages > 1 %}
 <nav class="dash-pagination" aria-label="{% trans 'Pagination' %}">
   {% if page_obj.has_previous %}
-  <a href="?{% query_replace page=page_obj.previous_page_number %}" class="dash-page-link" aria-label="{% trans 'Previous' %}"><i class="bi bi-chevron-left"></i></a>
+  <a href="?{% query_replace page=page_obj.previous_page_number %}" class="dash-page-link" aria-label="{% trans 'Previous' %}"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
   {% else %}
-  <span class="dash-page-link dash-page-link-disabled"><i class="bi bi-chevron-left"></i></span>
+  <span class="dash-page-link dash-page-link-disabled" aria-disabled="true"><i class="bi bi-chevron-left" aria-hidden="true"></i></span>
   {% endif %}
 
   {% for num in page_obj.paginator.page_range %}
     {% if num == page_obj.number %}
     <span class="dash-page-link dash-page-link-active" aria-current="page">{{ num }}</span>
     {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
-    <a href="?{% query_replace page=num %}" class="dash-page-link">{{ num }}</a>
+    <a href="?{% query_replace page=num %}" class="dash-page-link" aria-label="{% trans 'Page' %} {{ num }}">{{ num }}</a>
     {% endif %}
   {% endfor %}
 
   {% if page_obj.has_next %}
-  <a href="?{% query_replace page=page_obj.next_page_number %}" class="dash-page-link" aria-label="{% trans 'Next' %}"><i class="bi bi-chevron-right"></i></a>
+  <a href="?{% query_replace page=page_obj.next_page_number %}" class="dash-page-link" aria-label="{% trans 'Next' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
   {% else %}
-  <span class="dash-page-link dash-page-link-disabled"><i class="bi bi-chevron-right"></i></span>
+  <span class="dash-page-link dash-page-link-disabled" aria-disabled="true"><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
   {% endif %}
 </nav>
 {% endif %}

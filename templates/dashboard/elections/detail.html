@@ -65,7 +65,7 @@
       <p class="mb-3 text-xs text-ink-light">{% trans "Individual ballots are secret. Only aggregate scores are shown. No ballot export." %}</p>
       {% if results.mode == "choice" %}
       <table class="dash-table">
-        <thead><tr><th>{% trans "Option" %}</th><th>{% trans "Votes" %}</th></tr></thead>
+        <thead><tr><th scope="col">{% trans "Option" %}</th><th scope="col">{% trans "Votes" %}</th></tr></thead>
         <tbody>
           {% for row in results.scores %}
           <tr><td>{{ row.label }}</td><td>{{ row.votes }}</td></tr>
@@ -78,9 +78,9 @@
       <table class="dash-table">
         <thead>
           <tr>
-            <th>{% trans "Candidate" %}</th>
-            <th>{% trans "Points" %}</th>
-            <th>{% trans "Founder" %}</th>
+            <th scope="col">{% trans "Candidate" %}</th>
+            <th scope="col">{% trans "Points" %}</th>
+            <th scope="col">{% trans "Founder" %}</th>
           </tr>
         </thead>
         <tbody>

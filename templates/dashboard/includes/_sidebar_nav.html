@@ -5,7 +5,7 @@ and the mobile drawer.{% endcomment %}
 <nav aria-label="{% trans 'Modules' %}">
   {% for section_label, items in sidebar_sections %}
   <div class="dash-nav-section">
-    <p class="dash-nav-label">{{ section_label }}</p>
+    <h2 class="dash-nav-label">{{ section_label }}</h2>
     <div class="space-y-0.5">
       {% for item in items %}
       <a href="{{ item.url }}" class="dash-nav-link{% if item.active %} dash-nav-link-active{% endif %}"{% if item.active %} aria-current="page"{% endif %}>

@@ -21,7 +21,7 @@
 <form method="post" class="card-flat max-w-2xl space-y-5 p-6">
   {% csrf_token %}
   {% if form.non_field_errors %}
-  <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+  <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
   {% endif %}
 
   <div>

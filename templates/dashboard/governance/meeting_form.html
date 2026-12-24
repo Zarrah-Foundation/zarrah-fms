@@ -12,7 +12,7 @@
 
   <form method="post" class="card-flat space-y-5" novalidate>
     {% csrf_token %}
-    {% if form.non_field_errors %}<div class="alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    {% if form.non_field_errors %}<div class="alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
     <div class="dash-form-grid">
       {% for field in form %}
       {% include "dashboard/includes/_form_field.html" with field=field %}

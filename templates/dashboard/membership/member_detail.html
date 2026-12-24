@@ -147,7 +147,7 @@
       {% if fees %}
       <div class="table-wrap">
         <table class="table">
-          <thead><tr><th></th><th>{% trans "Period" %}</th><th>{% trans "Amount" %}</th><th>{% trans "Status" %}</th><th>{% trans "Paid" %}</th></tr></thead>
+          <thead><tr><th scope="col"></th><th scope="col">{% trans "Period" %}</th><th scope="col">{% trans "Amount" %}</th><th scope="col">{% trans "Status" %}</th><th scope="col">{% trans "Paid" %}</th></tr></thead>
           <tbody>
             {% for fee in fees %}
             <tr>
@@ -168,7 +168,7 @@
         <div class="dash-form-grid">
           <div>
             <label class="form-label">{% trans "Payment method" %}</label>
-            <select name="payment_method" class="form-input">
+            <select name="payment_method" class="form-input" aria-label="{% trans 'Payment method' %}">
               {% for code, label in offline_methods %}
               <option value="{{ code }}">{{ label }}</option>
               {% endfor %}
@@ -193,7 +193,7 @@
       {% if donations %}
       <div class="table-wrap">
         <table class="table">
-          <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Category" %}</th><th>{% trans "Amount" %}</th><th>{% trans "Status" %}</th></tr></thead>
+          <thead><tr><th scope="col">{% trans "Date" %}</th><th scope="col">{% trans "Category" %}</th><th scope="col">{% trans "Amount" %}</th><th scope="col">{% trans "Status" %}</th></tr></thead>
           <tbody>
             {% for d in donations %}
             <tr><td>{{ d.created_at|date:"M d, Y" }}</td><td>{{ d.category.name_en }}</td><td>{{ d.amount|floatformat:0 }} {{ d.currency }}</td><td>{% status_badge d.status d.get_status_display %}</td></tr>

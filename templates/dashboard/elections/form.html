@@ -34,7 +34,7 @@
 
   <form method="post" class="space-y-6">
     {% csrf_token %}
-    {% if form.non_field_errors %}<div class="alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    {% if form.non_field_errors %}<div class="alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
 
     <div class="card-flat">
       <h2 class="mb-5 text-h4">{% trans "Details" %}</h2>

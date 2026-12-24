@@ -13,7 +13,7 @@
   <div class="card-flat">
     <h2 class="mb-4 text-h4">{% trans "Upcoming" %}</h2>
     <table class="dash-table">
-      <thead><tr><th>{% trans "Meeting" %}</th><th>{% trans "Starts" %}</th><th>{% trans "Your status" %}</th><th></th></tr></thead>
+      <thead><tr><th scope="col">{% trans "Meeting" %}</th><th scope="col">{% trans "Starts" %}</th><th scope="col">{% trans "Your status" %}</th><th scope="col"></th></tr></thead>
       <tbody>
         {% for p in upcoming %}
         <tr>
@@ -32,7 +32,7 @@
   <div class="card-flat">
     <h2 class="mb-4 text-h4">{% trans "Past" %}</h2>
     <table class="dash-table">
-      <thead><tr><th>{% trans "Meeting" %}</th><th>{% trans "Date" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+      <thead><tr><th scope="col">{% trans "Meeting" %}</th><th scope="col">{% trans "Date" %}</th><th scope="col">{% trans "Status" %}</th><th scope="col"></th></tr></thead>
       <tbody>
         {% for p in past %}
         <tr>

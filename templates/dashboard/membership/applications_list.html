@@ -22,12 +22,12 @@
   <table class="table">
     <thead>
       <tr>
-        <th>{% trans "Name" %}</th>
-        <th>{% trans "Phone" %}</th>
-        <th>{% trans "District" %}</th>
-        <th>{% trans "Submitted" %}</th>
-        <th>{% trans "Status" %}</th>
-        <th class="text-right">{% trans "Actions" %}</th>
+        <th scope="col">{% trans "Name" %}</th>
+        <th scope="col">{% trans "Phone" %}</th>
+        <th scope="col">{% trans "District" %}</th>
+        <th scope="col">{% trans "Submitted" %}</th>
+        <th scope="col">{% trans "Status" %}</th>
+        <th scope="col" class="text-right">{% trans "Actions" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -40,13 +40,13 @@
         <td>{% status_badge app.status app.get_status_display %}</td>
         <td class="text-right">
           <div class="inline-flex flex-wrap items-center justify-end gap-1">
-            <a href="{% url 'dashboard-application-detail' app.pk %}" class="dash-icon-btn" title="{% trans 'View' %}"><i class="bi bi-eye"></i></a>
+            <a href="{% url 'dashboard-application-detail' app.pk %}" class="dash-icon-btn" title="{% trans 'View' %}" aria-label="{% trans 'View' %}"><i class="bi bi-eye"></i></a>
             {% if app.status != "APPROVED" %}
               {% if can_review and app.status != "UNDER_REVIEW" %}
-              <form method="post" action="{% url 'dashboard-application-action' app.pk %}"><input type="hidden" name="action" value="review">{% csrf_token %}<button class="dash-icon-btn" title="{% trans 'Mark under review' %}"><i class="bi bi-hourglass-split"></i></button></form>
+              <form method="post" action="{% url 'dashboard-application-action' app.pk %}"><input type="hidden" name="action" value="review">{% csrf_token %}<button class="dash-icon-btn" title="{% trans 'Mark under review' %}" aria-label="{% trans 'Mark under review' %}"><i class="bi bi-hourglass-split"></i></button></form>
               {% endif %}
               {% if can_approve %}
-              <form method="post" action="{% url 'dashboard-application-action' app.pk %}" onsubmit="return confirm('{% trans "Approve this application?" %}');"><input type="hidden" name="action" value="approve">{% csrf_token %}<button class="dash-icon-btn hover:text-success" title="{% trans 'Approve' %}"><i class="bi bi-check-lg"></i></button></form>
+              <form method="post" action="{% url 'dashboard-application-action' app.pk %}" onsubmit="return confirm('{% trans "Approve this application?" %}');"><input type="hidden" name="action" value="approve">{% csrf_token %}<button class="dash-icon-btn hover:text-success" title="{% trans 'Approve' %}" aria-label="{% trans 'Approve' %}"><i class="bi bi-check-lg"></i></button></form>
               {% endif %}
             {% endif %}
           </div>

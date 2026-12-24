@@ -17,8 +17,8 @@
 {% if can_approve and refund.status == "REQUESTED" %}
 <div class="mt-6 flex flex-wrap gap-3">
 <form method="post" action="{% url 'dashboard-payments-refund-approve' refund.pk %}">{% csrf_token %}<button class="btn-primary">{% trans "Approve (Super Admin)" %}</button></form>
-<form method="post" action="{% url 'dashboard-payments-refund-reject' refund.pk %}" class="flex gap-2">{% csrf_token %}
-<input class="form-input" name="reason" placeholder="{% trans 'Rejection reason' %}">
+<form method="post" action="{% url 'dashboard-payments-refund-reject' refund.pk %}" class="flex gap-2" onsubmit="return confirm('{% trans "Reject this refund request?" %}');">{% csrf_token %}
+<input class="form-input" name="reason" placeholder="{% trans 'Rejection reason' %}" aria-label="{% trans 'Rejection reason' %}">
 <button class="btn-secondary text-danger">{% trans "Reject" %}</button></form>
 </div>
 {% endif %}

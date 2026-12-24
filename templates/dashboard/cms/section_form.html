@@ -25,7 +25,7 @@
 
   <form method="post" enctype="multipart/form-data" class="space-y-5 js-dash-form" novalidate id="cms-section-form">
     {% csrf_token %}
-    {% if form.non_field_errors %}<div class="alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    {% if form.non_field_errors %}<div class="alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
 
     {% if form.section_type %}
     <details class="card-flat p-4" open>

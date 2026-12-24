@@ -13,7 +13,7 @@
   <div class="card-flat">
     <h2 class="mb-4 text-h4">{% trans "Awaiting your signature" %}</h2>
     <table class="dash-table">
-      <thead><tr><th>{% trans "Resolution" %}</th><th>{% trans "Meeting" %}</th><th></th></tr></thead>
+      <thead><tr><th scope="col">{% trans "Resolution" %}</th><th scope="col">{% trans "Meeting" %}</th><th scope="col"></th></tr></thead>
       <tbody>
         {% for s in pending %}
         <tr>
@@ -33,7 +33,7 @@
   <div class="card-flat">
     <h2 class="mb-4 text-h4">{% trans "Signed" %}</h2>
     <table class="dash-table">
-      <thead><tr><th>{% trans "Resolution" %}</th><th>{% trans "Signed at" %}</th><th></th></tr></thead>
+      <thead><tr><th scope="col">{% trans "Resolution" %}</th><th scope="col">{% trans "Signed at" %}</th><th scope="col"></th></tr></thead>
       <tbody>
         {% for s in signed %}
         <tr>

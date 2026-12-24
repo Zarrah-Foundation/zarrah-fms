@@ -14,12 +14,12 @@
 </div>
 
 <form method="get" class="dash-toolbar">
-  <input type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Name or email…' %}" class="dash-search">
-  <select name="role" class="form-select w-auto" onchange="this.form.submit()">
+  <input type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Name or email…' %}" class="dash-search" aria-label="{% trans 'Search' %}">
+  <select name="role" class="form-select w-auto" onchange="this.form.submit()" aria-label="{% trans 'Filter by role' %}">
     <option value="">{% trans "All roles" %}</option>
     {% for code, label in roles %}<option value="{{ code }}" {% if role == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
   </select>
-  <select name="active" class="form-select w-auto" onchange="this.form.submit()">
+  <select name="active" class="form-select w-auto" onchange="this.form.submit()" aria-label="{% trans 'Filter' %}">
     <option value="">{% trans "All" %}</option>
     <option value="1" {% if active == '1' %}selected{% endif %}>{% trans "Active" %}</option>
     <option value="0" {% if active == '0' %}selected{% endif %}>{% trans "Inactive" %}</option>
@@ -33,12 +33,12 @@
   <table class="table">
     <thead>
       <tr>
-        <th>{% trans "Name" %}</th>
-        <th>{% trans "Email" %}</th>
-        <th>{% trans "Role" %}</th>
-        <th>{% trans "Status" %}</th>
-        <th>{% trans "Last login" %}</th>
-        <th class="text-right">{% trans "Actions" %}</th>
+        <th scope="col">{% trans "Name" %}</th>
+        <th scope="col">{% trans "Email" %}</th>
+        <th scope="col">{% trans "Role" %}</th>
+        <th scope="col">{% trans "Status" %}</th>
+        <th scope="col">{% trans "Last login" %}</th>
+        <th scope="col" class="text-right">{% trans "Actions" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -50,7 +50,7 @@
         <td>{% if u.is_active_member %}<span class="badge-success">{% trans "Active" %}</span>{% else %}<span class="badge-muted">{% trans "Inactive" %}</span>{% endif %}</td>
         <td>{{ u.last_login|date:"M d, Y"|default:"—" }}</td>
         <td class="text-right">
-          {% if can_edit %}<a href="{% url 'dashboard-user-edit' u.pk %}" class="dash-icon-btn" title="{% trans 'Edit' %}"><i class="bi bi-pencil"></i></a>{% endif %}
+          {% if can_edit %}<a href="{% url 'dashboard-user-edit' u.pk %}" class="dash-icon-btn" title="{% trans 'Edit' %}" aria-label="{% trans 'Edit' %}"><i class="bi bi-pencil"></i></a>{% endif %}
         </td>
       </tr>
       {% endfor %}

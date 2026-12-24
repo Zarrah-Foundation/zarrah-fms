@@ -38,3 +38,27 @@ def set_placeholder(field, text):
     if text:
         field.field.widget.attrs["placeholder"] = text
     return ""
+
+
+@register.simple_tag
+def field_a11y(field):
+    """Wire aria-invalid / aria-describedby for a bound field.
+
+    Usage (before rendering ``{{ field }}``): ``{% field_a11y field %}``
+    Help text must render with id ``<auto_id>_help`` and errors with id
+    ``<auto_id>_error`` (see dashboard/includes/_form_field.html).
+    """
+    attrs = field.field.widget.attrs
+    describedby = []
+    if field.help_text:
+        describedby.append(f"{field.auto_id}_help")
+    if field.errors:
+        describedby.append(f"{field.auto_id}_error")
+        attrs["aria-invalid"] = "true"
+    else:
+        attrs.pop("aria-invalid", None)
+    if describedby:
+        attrs["aria-describedby"] = " ".join(describedby)
+    else:
+        attrs.pop("aria-describedby", None)
+    return ""

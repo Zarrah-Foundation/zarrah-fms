@@ -25,7 +25,7 @@
   <script type="application/json" id="education-data">{{ education_data_json|safe }}</script>
 
   {% if form.non_field_errors %}
-  <div class="alert-danger">{{ form.non_field_errors }}</div>
+  <div class="alert-danger" role="alert">{{ form.non_field_errors }}</div>
   {% endif %}
 
   {% for key, label, icon, fields in form.sections %}

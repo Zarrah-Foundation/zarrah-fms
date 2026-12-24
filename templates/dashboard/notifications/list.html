@@ -43,13 +43,13 @@
       {% if n.viewer_is_unread %}
       <form method="post" action="{% url 'dashboard-notification-read' n.pk %}" class="js-notif-mark-read">
         {% csrf_token %}
-        <button type="submit" class="dash-icon-btn" title="{% trans 'Mark as read' %}"><i class="bi bi-check-lg"></i></button>
+        <button type="submit" class="dash-icon-btn" title="{% trans 'Mark as read' %}" aria-label="{% trans 'Mark as read' %}"><i class="bi bi-check-lg"></i></button>
       </form>
       {% endif %}
       {% if n.user_id %}
       <form method="post" action="{% url 'dashboard-notification-delete' n.pk %}">
         {% csrf_token %}
-        <button type="submit" class="dash-icon-btn hover:text-danger" title="{% trans 'Delete' %}"><i class="bi bi-trash"></i></button>
+        <button type="submit" class="dash-icon-btn hover:text-danger" title="{% trans 'Delete' %}" aria-label="{% trans 'Delete' %}"><i class="bi bi-trash"></i></button>
       </form>
       {% endif %}
     </div>

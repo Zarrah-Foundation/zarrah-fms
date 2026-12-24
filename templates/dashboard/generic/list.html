@@ -17,7 +17,7 @@
 
 {% if has_search %}
 <form method="get" class="dash-toolbar">
-  <input type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Search…' %}" class="dash-search">
+  <input type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Search…' %}" class="dash-search" aria-label="{% trans 'Search' %}">
   <button type="submit" class="btn-secondary btn-sm"><i class="bi bi-search"></i>{% trans "Search" %}</button>
   {% if search_query %}<a href="?" class="btn-ghost btn-sm">{% trans "Clear" %}</a>{% endif %}
 </form>
@@ -28,8 +28,8 @@
   <table class="table">
     <thead>
       <tr>
-        {% for col in columns %}<th>{{ col.label }}</th>{% endfor %}
-        {% if can_edit or can_delete %}<th class="text-right">{% trans "Actions" %}</th>{% endif %}
+        {% for col in columns %}<th scope="col">{{ col.label }}</th>{% endfor %}
+        {% if can_edit or can_delete %}<th scope="col" class="text-right">{% trans "Actions" %}</th>{% endif %}
       </tr>
     </thead>
     <tbody>
@@ -40,10 +40,10 @@
         <td class="text-right">
           <div class="inline-flex items-center gap-1">
             {% if can_edit and edit_url_name %}
-            <a href="{% url edit_url_name obj.pk %}" class="dash-icon-btn" title="{% trans 'Edit' %}"><i class="bi bi-pencil"></i></a>
+            <a href="{% url edit_url_name obj.pk %}" class="dash-icon-btn" title="{% trans 'Edit' %}" aria-label="{% trans 'Edit' %}"><i class="bi bi-pencil"></i></a>
             {% endif %}
             {% if can_delete and delete_url_name %}
-            <a href="{% url delete_url_name obj.pk %}" class="dash-icon-btn hover:text-danger" title="{% trans 'Delete' %}"><i class="bi bi-trash"></i></a>
+            <a href="{% url delete_url_name obj.pk %}" class="dash-icon-btn hover:text-danger" title="{% trans 'Delete' %}" aria-label="{% trans 'Delete' %}"><i class="bi bi-trash"></i></a>
             {% endif %}
           </div>
         </td>

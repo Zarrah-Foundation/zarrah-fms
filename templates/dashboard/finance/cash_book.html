@@ -15,7 +15,7 @@
 
 {% if entries %}
 <div class="table-wrap"><table class="table">
-  <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Description" %}</th><th>{% trans "Debit" %}</th><th>{% trans "Credit" %}</th><th>{% trans "Balance" %}</th></tr></thead>
+  <thead><tr><th scope="col">{% trans "Date" %}</th><th scope="col">{% trans "Description" %}</th><th scope="col">{% trans "Debit" %}</th><th scope="col">{% trans "Credit" %}</th><th scope="col">{% trans "Balance" %}</th></tr></thead>
   <tbody>
     {% for e in entries %}
     <tr>

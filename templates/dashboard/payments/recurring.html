@@ -8,13 +8,13 @@
 <a href="{% url 'dashboard-recurring' %}" class="btn-secondary btn-sm">{% trans "Donation admin detail" %}</a></div>
 <form method="get" class="mb-4 flex flex-wrap gap-2">
   <input class="form-input max-w-xs" name="q" value="{{ q }}" placeholder="{% trans 'Search donor…' %}">
-  <select name="status" class="form-input max-w-xs"><option value="">{% trans "All statuses" %}</option>{% for v,l in status_choices %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="status" class="form-input max-w-xs" aria-label="{% trans 'Filter by status' %}"><option value="">{% trans "All statuses" %}</option>{% for v,l in status_choices %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
   <label class="flex items-center gap-1 text-sm"><input type="checkbox" name="due" value="1" {% if due %}checked{% endif %}> {% trans "Due" %}</label>
   <button class="btn-secondary btn-sm">{% trans "Filter" %}</button>
 </form>
 <div class="overflow-x-auto rounded-card border border-border/60 bg-surface">
 <table class="dash-table"><thead><tr>
-<th>{% trans "Type" %}</th><th>{% trans "Donor" %}</th><th>{% trans "Provider" %}</th><th>{% trans "Amount" %}</th><th>{% trans "Status" %}</th><th>{% trans "Next" %}</th><th></th>
+<th scope="col">{% trans "Type" %}</th><th scope="col">{% trans "Donor" %}</th><th scope="col">{% trans "Provider" %}</th><th scope="col">{% trans "Amount" %}</th><th scope="col">{% trans "Status" %}</th><th scope="col">{% trans "Next" %}</th><th scope="col"></th>
 </tr></thead><tbody>
 {% for s in subscriptions %}<tr>
 <td>{% trans "Donation" %}</td><td>{{ s.donor_name }}</td><td>{{ s.get_payment_gateway_display }}</td><td>৳{{ s.amount|floatformat:0 }}</td><td>{{ s.get_status_display }}</td>

@@ -24,7 +24,7 @@
   <h2 class="mb-4 text-h4">{% trans "Monthly Summary" %}</h2>
   {% if monthly %}
   <div class="table-wrap"><table class="table">
-    <thead><tr><th>{% trans "Month" %}</th><th>{% trans "Income" %}</th><th>{% trans "Expense" %}</th><th>{% trans "Net" %}</th></tr></thead>
+    <thead><tr><th scope="col">{% trans "Month" %}</th><th scope="col">{% trans "Income" %}</th><th scope="col">{% trans "Expense" %}</th><th scope="col">{% trans "Net" %}</th></tr></thead>
     <tbody>
       {% for m in monthly %}
       <tr><td>{{ m.year }}-{{ m.month|stringformat:"02d" }}</td><td class="text-success">{{ m.total_income|floatformat:0 }}</td><td class="text-danger">{{ m.total_expense|floatformat:0 }}</td><td class="font-semibold">{{ m.net_balance|floatformat:0 }}</td></tr>

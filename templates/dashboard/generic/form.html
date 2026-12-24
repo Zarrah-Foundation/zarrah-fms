@@ -13,7 +13,7 @@
   {# novalidate: TinyMCE hides required textareas; HTML5 validation would block POST silently. #}
   <form method="post" enctype="multipart/form-data" class="card-flat space-y-5 js-dash-form" novalidate>
     {% csrf_token %}
-    {% if form.non_field_errors %}<div class="alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    {% if form.non_field_errors %}<div class="alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
     <div class="dash-form-grid">
       {% for field in form %}
       {% include "dashboard/includes/_form_field.html" with field=field %}

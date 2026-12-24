@@ -13,8 +13,8 @@
 </div>
 
 <form method="get" class="dash-toolbar">
-  <input type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Name, email, phone…' %}" class="dash-search">
-  <select name="status" class="form-select w-auto" onchange="this.form.submit()">
+  <input type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Name, email, phone…' %}" class="dash-search" aria-label="{% trans 'Search' %}">
+  <select name="status" class="form-select w-auto" onchange="this.form.submit()" aria-label="{% trans 'Filter by status' %}">
     <option value="">{% trans "All statuses" %}</option>
     {% for code, label in statuses %}<option value="{{ code }}" {% if status == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
   </select>
@@ -27,12 +27,12 @@
   <table class="table">
     <thead>
       <tr>
-        <th>{% trans "Name" %}</th>
-        <th>{% trans "Email" %}</th>
-        <th>{% trans "Phone" %}</th>
-        <th>{% trans "Status" %}</th>
-        <th>{% trans "Registered" %}</th>
-        <th class="text-right">{% trans "Actions" %}</th>
+        <th scope="col">{% trans "Name" %}</th>
+        <th scope="col">{% trans "Email" %}</th>
+        <th scope="col">{% trans "Phone" %}</th>
+        <th scope="col">{% trans "Status" %}</th>
+        <th scope="col">{% trans "Registered" %}</th>
+        <th scope="col" class="text-right">{% trans "Actions" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -43,7 +43,7 @@
         <td>{{ v.phone }}</td>
         <td>{% status_badge v.status v.get_status_display %}</td>
         <td>{{ v.created_at|date:"M d, Y" }}</td>
-        <td class="text-right"><a href="{% url 'dashboard-volunteer-detail' v.pk %}" class="dash-icon-btn" title="{% trans 'View' %}"><i class="bi bi-eye"></i></a></td>
+        <td class="text-right"><a href="{% url 'dashboard-volunteer-detail' v.pk %}" class="dash-icon-btn" title="{% trans 'View' %}" aria-label="{% trans 'View' %}"><i class="bi bi-eye"></i></a></td>
       </tr>
       {% endfor %}
     </tbody>

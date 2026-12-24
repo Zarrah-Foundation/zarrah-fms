@@ -20,7 +20,7 @@
   <div class="card-flat">
     <h2 class="mb-4 text-h4">{% trans "By Category" %}</h2>
     <div class="table-wrap"><table class="table">
-      <thead><tr><th>{% trans "Category" %}</th><th>{% trans "Count" %}</th><th>{% trans "Total" %}</th></tr></thead>
+      <thead><tr><th scope="col">{% trans "Category" %}</th><th scope="col">{% trans "Count" %}</th><th scope="col">{% trans "Total" %}</th></tr></thead>
       <tbody>
         {% for row in by_category %}<tr><td>{{ row.category__name_en }}</td><td>{{ row.count }}</td><td>{{ row.total|floatformat:0 }}</td></tr>
         {% empty %}<tr><td colspan="3" class="text-center text-ink-light">{% trans "No data" %}</td></tr>{% endfor %}
@@ -31,7 +31,7 @@
   <div class="card-flat">
     <h2 class="mb-4 text-h4">{% trans "By Month" %}</h2>
     <div class="table-wrap"><table class="table">
-      <thead><tr><th>{% trans "Month" %}</th><th>{% trans "Count" %}</th><th>{% trans "Total" %}</th></tr></thead>
+      <thead><tr><th scope="col">{% trans "Month" %}</th><th scope="col">{% trans "Count" %}</th><th scope="col">{% trans "Total" %}</th></tr></thead>
       <tbody>
         {% for row in by_month %}<tr><td>{{ row.period|date:"M Y" }}</td><td>{{ row.count }}</td><td>{{ row.total|floatformat:0 }}</td></tr>
         {% empty %}<tr><td colspan="3" class="text-center text-ink-light">{% trans "No data" %}</td></tr>{% endfor %}
@@ -42,7 +42,7 @@
   <div class="card-flat">
     <h2 class="mb-4 text-h4">{% trans "By Year" %}</h2>
     <div class="table-wrap"><table class="table">
-      <thead><tr><th>{% trans "Year" %}</th><th>{% trans "Count" %}</th><th>{% trans "Total" %}</th></tr></thead>
+      <thead><tr><th scope="col">{% trans "Year" %}</th><th scope="col">{% trans "Count" %}</th><th scope="col">{% trans "Total" %}</th></tr></thead>
       <tbody>
         {% for row in by_year %}<tr><td>{{ row.period|date:"Y" }}</td><td>{{ row.count }}</td><td>{{ row.total|floatformat:0 }}</td></tr>
         {% empty %}<tr><td colspan="3" class="text-center text-ink-light">{% trans "No data" %}</td></tr>{% endfor %}
@@ -53,7 +53,7 @@
   <div class="card-flat">
     <h2 class="mb-4 text-h4">{% trans "Recent Days" %}</h2>
     <div class="table-wrap"><table class="table">
-      <thead><tr><th>{% trans "Day" %}</th><th>{% trans "Count" %}</th><th>{% trans "Total" %}</th></tr></thead>
+      <thead><tr><th scope="col">{% trans "Day" %}</th><th scope="col">{% trans "Count" %}</th><th scope="col">{% trans "Total" %}</th></tr></thead>
       <tbody>
         {% for row in by_day %}<tr><td>{{ row.period|date:"M d, Y" }}</td><td>{{ row.count }}</td><td>{{ row.total|floatformat:0 }}</td></tr>
         {% empty %}<tr><td colspan="3" class="text-center text-ink-light">{% trans "No data" %}</td></tr>{% endfor %}

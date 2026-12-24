@@ -97,7 +97,7 @@
     <h2 class="mb-4 text-h4">{% trans "Recent Donations" %}</h2>
     <div class="table-wrap">
       <table class="table">
-        <thead><tr><th>{% trans "Donor" %}</th><th>{% trans "Amount" %}</th><th>{% trans "Status" %}</th></tr></thead>
+        <thead><tr><th scope="col">{% trans "Donor" %}</th><th scope="col">{% trans "Amount" %}</th><th scope="col">{% trans "Status" %}</th></tr></thead>
         <tbody>
           {% for d in recent_donations %}
           <tr>

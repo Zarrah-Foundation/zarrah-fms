@@ -240,12 +240,24 @@
     document.querySelectorAll("[data-dropdown-menu]").forEach(function (menu) {
       if (!menu.hasAttribute("hidden") && !menu.contains(e.target)) {
         menu.setAttribute("hidden", "");
+        var toggle = document.querySelector(
+          '[data-dropdown-toggle="' + menu.id + '"]'
+        );
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
       }
     });
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeAllMenus(null);
+    if (e.key !== "Escape") return;
+    var openMenu = document.querySelector("[data-dropdown-menu]:not([hidden])");
+    closeAllMenus(null);
+    if (openMenu) {
+      var toggle = document.querySelector(
+        '[data-dropdown-toggle="' + openMenu.id + '"]'
+      );
+      if (toggle) toggle.focus();
+    }
   });
 
   // ---- Mobile sidebar drawer (preserve scroll; no focus-driven jump) ----
@@ -269,6 +281,9 @@
       scrollApi.focusNoScroll(drawer);
     });
     drawer.setAttribute("aria-hidden", "false");
+    drawer.removeAttribute("inert");
+    var mainCol = document.querySelector(".dash-main");
+    if (mainCol) mainCol.setAttribute("inert", "");
     if (openBtn) openBtn.setAttribute("aria-expanded", "true");
   }
 
@@ -283,6 +298,9 @@
     drawer.classList.remove("drawer-panel-open");
     backdrop.classList.remove("drawer-backdrop-open");
     drawer.setAttribute("aria-hidden", "true");
+    drawer.setAttribute("inert", "");
+    var mainCol = document.querySelector(".dash-main");
+    if (mainCol) mainCol.removeAttribute("inert");
     if (openBtn) openBtn.setAttribute("aria-expanded", "false");
     scrollApi.unlockBodyScroll({ restore: restoreScroll });
     setTimeout(function () {
@@ -322,11 +340,25 @@
     });
 
     document.addEventListener("keydown", function (e) {
-      if (
-        e.key === "Escape" &&
-        drawer.classList.contains("drawer-panel-open")
-      ) {
+      if (!drawer.classList.contains("drawer-panel-open")) return;
+      if (e.key === "Escape") {
         closeDrawer();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      // Keep keyboard focus inside the modal drawer.
+      var focusable = drawer.querySelectorAll(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     });
   }

@@ -97,7 +97,7 @@
     {% if autopay.next_charge_on %} · {% trans "Next due period" %}: {{ autopay.next_charge_on|date:"M Y" }}{% endif %}
   </p>
   {% if can_manage_autopay and autopay.is_enabled %}
-  <form method="post" action="{% url 'dashboard-member-fee-autopay-deactivate' member.pk %}">
+  <form method="post" action="{% url 'dashboard-member-fee-autopay-deactivate' member.pk %}" onsubmit="return confirm('{% trans "Deactivate autopay for this member?" %}');">
     {% csrf_token %}
     <input type="hidden" name="next" value="{% url 'dashboard-membership-fee-detail' member.pk %}">
     <button type="submit" class="btn-secondary btn-sm">{% trans "Deactivate" %}</button>
@@ -113,7 +113,7 @@
     <div class="dash-form-grid">
       <div>
         <label class="form-label">{% trans "Payment method" %}</label>
-        <select name="payment_method" class="form-input">
+        <select name="payment_method" class="form-input" aria-label="{% trans 'Payment method' %}">
           {% for code, label in offline_methods %}
           <option value="{{ code }}">{{ label }}</option>
           {% endfor %}
@@ -140,13 +140,13 @@
     <table class="table">
       <thead>
         <tr>
-          <th>{% if can_record_fee %}{% endif %}</th>
-          <th>{% trans "Period" %}</th>
-          <th>{% trans "Amount" %}</th>
-          <th>{% trans "Status" %}</th>
-          <th>{% trans "Payment Source" %}</th>
-          <th>{% trans "Payment Date" %}</th>
-          <th>{% trans "Reference" %}</th>
+          <th scope="col">{% if can_record_fee %}{% endif %}</th>
+          <th scope="col">{% trans "Period" %}</th>
+          <th scope="col">{% trans "Amount" %}</th>
+          <th scope="col">{% trans "Status" %}</th>
+          <th scope="col">{% trans "Payment Source" %}</th>
+          <th scope="col">{% trans "Payment Date" %}</th>
+          <th scope="col">{% trans "Reference" %}</th>
         </tr>
       </thead>
       <tbody>
@@ -179,7 +179,7 @@
     <div class="dash-form-grid">
       <div>
         <label class="form-label">{% trans "Payment method" %}</label>
-        <select name="payment_method" class="form-input">
+        <select name="payment_method" class="form-input" aria-label="{% trans 'Payment method' %}">
           {% for code, label in offline_methods %}
           <option value="{{ code }}">{{ label }}</option>
           {% endfor %}
@@ -206,11 +206,11 @@
     <table class="table">
       <thead>
         <tr>
-          <th>{% trans "Date" %}</th>
-          <th>{% trans "Amount" %}</th>
-          <th>{% trans "Status" %}</th>
-          <th>{% trans "Source" %}</th>
-          <th>{% trans "Periods" %}</th>
+          <th scope="col">{% trans "Date" %}</th>
+          <th scope="col">{% trans "Amount" %}</th>
+          <th scope="col">{% trans "Status" %}</th>
+          <th scope="col">{% trans "Source" %}</th>
+          <th scope="col">{% trans "Periods" %}</th>
         </tr>
       </thead>
       <tbody>

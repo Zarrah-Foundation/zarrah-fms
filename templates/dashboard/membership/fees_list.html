@@ -20,8 +20,8 @@
 </div>
 
 <form method="get" class="dash-toolbar">
-  <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search member, ID, or email…' %}" class="dash-search">
-  <select name="status" class="form-select w-auto" onchange="this.form.submit()">
+  <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search member, ID, or email…' %}" class="dash-search" aria-label="{% trans 'Search' %}">
+  <select name="status" class="form-select w-auto" onchange="this.form.submit()" aria-label="{% trans 'Filter by status' %}">
     <option value="">{% trans "Approved members" %}</option>
     {% for code, label in status_choices %}
     <option value="{{ code }}" {% if status == code %}selected{% endif %}>{{ label }}</option>
@@ -41,16 +41,16 @@
   <table class="table fee-resizable-table" id="membership-fees-table" data-storage-key="zf-membership-fees-cols-v1">
     <thead>
       <tr>
-        <th data-col="member">{% trans "Member" %}</th>
-        <th data-col="type">{% trans "Membership Type" %}</th>
-        <th data-col="status">{% trans "Status" %}</th>
-        <th data-col="pending_months">{% trans "Pending Months" %}</th>
-        <th data-col="pending_amount">{% trans "Pending Amount" %}</th>
-        <th data-col="paid_through">{% trans "Paid Through" %}</th>
-        <th data-col="registration">{% trans "Registration Fee Status" %}</th>
-        <th data-col="autopay">{% trans "Autopay" %}</th>
-        <th data-col="last_payment">{% trans "Last Payment" %}</th>
-        <th data-col="actions">{% trans "Actions" %}</th>
+        <th scope="col" data-col="member">{% trans "Member" %}</th>
+        <th scope="col" data-col="type">{% trans "Membership Type" %}</th>
+        <th scope="col" data-col="status">{% trans "Status" %}</th>
+        <th scope="col" data-col="pending_months">{% trans "Pending Months" %}</th>
+        <th scope="col" data-col="pending_amount">{% trans "Pending Amount" %}</th>
+        <th scope="col" data-col="paid_through">{% trans "Paid Through" %}</th>
+        <th scope="col" data-col="registration">{% trans "Registration Fee Status" %}</th>
+        <th scope="col" data-col="autopay">{% trans "Autopay" %}</th>
+        <th scope="col" data-col="last_payment">{% trans "Last Payment" %}</th>
+        <th scope="col" data-col="actions">{% trans "Actions" %}</th>
       </tr>
     </thead>
     <tbody>

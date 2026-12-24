@@ -1,6 +1,6 @@
 {% load i18n %}
 <div class="relative">
-  <button type="button" class="dash-icon-btn" data-dropdown-toggle="notif-menu" aria-haspopup="true" aria-expanded="false" aria-label="{% trans 'Notifications' %}">
+  <button type="button" class="dash-icon-btn" data-dropdown-toggle="notif-menu" aria-controls="notif-menu" aria-haspopup="true" aria-expanded="false" aria-label="{% trans 'Notifications' %}">
     <i class="bi bi-bell text-xl" aria-hidden="true"></i>
     {% if dash_unread_count %}
     <span class="dash-badge-count">{{ dash_unread_count }}</span>

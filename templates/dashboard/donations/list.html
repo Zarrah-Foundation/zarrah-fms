@@ -26,18 +26,18 @@
 </div>
 
 <form method="get" class="dash-toolbar">
-  <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Name, phone, email, receipt…' %}" class="dash-search">
-  <select name="type" class="form-select w-auto" onchange="this.form.submit()">
+  <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Name, phone, email, receipt…' %}" class="dash-search" aria-label="{% trans 'Search' %}">
+  <select name="type" class="form-select w-auto" onchange="this.form.submit()" aria-label="{% trans 'Filter by type' %}">
     <option value="">{% trans "All types" %}</option>
     <option value="online" {% if dtype == 'online' %}selected{% endif %}>{% trans "Online" %}</option>
     <option value="manual" {% if dtype == 'manual' %}selected{% endif %}>{% trans "Manual" %}</option>
     <option value="anonymous" {% if dtype == 'anonymous' %}selected{% endif %}>{% trans "Anonymous" %}</option>
   </select>
-  <select name="status" class="form-select w-auto" onchange="this.form.submit()">
+  <select name="status" class="form-select w-auto" onchange="this.form.submit()" aria-label="{% trans 'Filter by status' %}">
     <option value="">{% trans "All statuses" %}</option>
     {% for code, label in status_choices %}<option value="{{ code }}" {% if status == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
   </select>
-  <select name="category" class="form-select w-auto" onchange="this.form.submit()">
+  <select name="category" class="form-select w-auto" onchange="this.form.submit()" aria-label="{% trans 'Filter by category' %}">
     <option value="">{% trans "All categories" %}</option>
     {% for c in categories %}<option value="{{ c.id }}" {% if category == c.id|stringformat:'s' %}selected{% endif %}>{{ c.name_en }}</option>{% endfor %}
   </select>
@@ -50,13 +50,13 @@
   <table class="table">
     <thead>
       <tr>
-        <th>{% trans "Date" %}</th>
-        <th>{% trans "Donor" %}</th>
-        <th>{% trans "Category" %}</th>
-        <th>{% trans "Amount" %}</th>
-        <th>{% trans "Method" %}</th>
-        <th>{% trans "Status" %}</th>
-        <th class="text-right">{% trans "Actions" %}</th>
+        <th scope="col">{% trans "Date" %}</th>
+        <th scope="col">{% trans "Donor" %}</th>
+        <th scope="col">{% trans "Category" %}</th>
+        <th scope="col">{% trans "Amount" %}</th>
+        <th scope="col">{% trans "Method" %}</th>
+        <th scope="col">{% trans "Status" %}</th>
+        <th scope="col" class="text-right">{% trans "Actions" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -68,7 +68,7 @@
         <td class="font-semibold">{{ d.amount|floatformat:0 }} {{ d.currency }}</td>
         <td>{{ d.get_payment_method_display }}</td>
         <td>{% status_badge d.status d.get_status_display %}</td>
-        <td class="text-right"><a href="{% url 'dashboard-donation-detail' d.pk %}" class="dash-icon-btn" title="{% trans 'View' %}"><i class="bi bi-eye"></i></a></td>
+        <td class="text-right"><a href="{% url 'dashboard-donation-detail' d.pk %}" class="dash-icon-btn" title="{% trans 'View' %}" aria-label="{% trans 'View' %}"><i class="bi bi-eye"></i></a></td>
       </tr>
       {% endfor %}
     </tbody>

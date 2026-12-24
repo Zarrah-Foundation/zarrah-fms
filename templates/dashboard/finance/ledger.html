@@ -14,7 +14,7 @@
   <div class="card-flat">
     <h2 class="mb-4 text-h4">{% trans "Income by Source" %}</h2>
     <div class="table-wrap"><table class="table">
-      <thead><tr><th>{% trans "Source" %}</th><th>{% trans "Count" %}</th><th>{% trans "Total" %}</th></tr></thead>
+      <thead><tr><th scope="col">{% trans "Source" %}</th><th scope="col">{% trans "Count" %}</th><th scope="col">{% trans "Total" %}</th></tr></thead>
       <tbody>
         {% for r in income_by_source %}<tr><td>{{ r.source|default:"—" }}</td><td>{{ r.count }}</td><td class="text-success">{{ r.total|floatformat:0 }}</td></tr>
         {% empty %}<tr><td colspan="3" class="text-center text-ink-light">{% trans "No data" %}</td></tr>{% endfor %}
@@ -24,7 +24,7 @@
   <div class="card-flat">
     <h2 class="mb-4 text-h4">{% trans "Expense by Category" %}</h2>
     <div class="table-wrap"><table class="table">
-      <thead><tr><th>{% trans "Category" %}</th><th>{% trans "Count" %}</th><th>{% trans "Total" %}</th></tr></thead>
+      <thead><tr><th scope="col">{% trans "Category" %}</th><th scope="col">{% trans "Count" %}</th><th scope="col">{% trans "Total" %}</th></tr></thead>
       <tbody>
         {% for r in expense_by_category %}<tr><td>{{ r.category|default:"—" }}</td><td>{{ r.count }}</td><td class="text-danger">{{ r.total|floatformat:0 }}</td></tr>
         {% empty %}<tr><td colspan="3" class="text-center text-ink-light">{% trans "No data" %}</td></tr>{% endfor %}

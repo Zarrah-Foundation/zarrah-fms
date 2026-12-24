@@ -45,7 +45,7 @@
 <form method="post" action="" class="card max-w-2xl space-y-4" autocomplete="off">
   {% csrf_token %}
   {% if form.non_field_errors %}
-  <div class="alert-danger">{{ form.non_field_errors }}</div>
+  <div class="alert-danger" role="alert">{{ form.non_field_errors }}</div>
   {% endif %}
   {% for field in form %}
   <div>

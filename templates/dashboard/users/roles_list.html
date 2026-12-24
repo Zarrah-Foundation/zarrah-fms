@@ -18,12 +18,12 @@
   <table class="table">
     <thead>
       <tr>
-        <th>{% trans "Name" %}</th>
-        <th>{% trans "Users" %}</th>
-        <th>{% trans "Permissions" %}</th>
-        <th>{% trans "Type" %}</th>
-        <th>{% trans "Active" %}</th>
-        <th class="text-right">{% trans "Actions" %}</th>
+        <th scope="col">{% trans "Name" %}</th>
+        <th scope="col">{% trans "Users" %}</th>
+        <th scope="col">{% trans "Permissions" %}</th>
+        <th scope="col">{% trans "Type" %}</th>
+        <th scope="col">{% trans "Active" %}</th>
+        <th scope="col" class="text-right">{% trans "Actions" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -35,11 +35,11 @@
         <td>{% if r.is_system %}<span class="badge-info">{% trans "System" %}</span>{% else %}<span class="badge-muted">{% trans "Custom" %}</span>{% endif %}</td>
         <td>{% if r.is_active %}<span class="badge-success">{% trans "Yes" %}</span>{% else %}<span class="badge-muted">{% trans "No" %}</span>{% endif %}</td>
         <td class="text-right">
-          {% if can_edit %}<a href="{% url 'dashboard-role-edit' r.pk %}" class="dash-icon-btn" title="{% trans 'Edit' %}"><i class="bi bi-pencil"></i></a>{% endif %}
+          {% if can_edit %}<a href="{% url 'dashboard-role-edit' r.pk %}" class="dash-icon-btn" title="{% trans 'Edit' %}" aria-label="{% trans 'Edit' %}"><i class="bi bi-pencil"></i></a>{% endif %}
           {% if can_delete and not r.is_system %}
           <form method="post" action="{% url 'dashboard-role-delete' r.pk %}" class="inline" onsubmit="return confirm('{% trans "Delete this role?" %}');">
             {% csrf_token %}
-            <button type="submit" class="dash-icon-btn text-danger" title="{% trans 'Delete' %}"><i class="bi bi-trash"></i></button>
+            <button type="submit" class="dash-icon-btn text-danger" title="{% trans 'Delete' %}" aria-label="{% trans 'Delete' %}"><i class="bi bi-trash"></i></button>
           </form>
           {% endif %}
         </td>

@@ -2,7 +2,7 @@
 <div class="space-y-3">
   <form method="get" class="flex flex-wrap gap-2" data-media-search>
     {% if section_id %}<input type="hidden" name="section" value="{{ section_id }}">{% endif %}
-    <input type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Search images…' %}" class="form-input flex-1 min-w-[12rem]">
+    <input type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Search images…' %}" class="form-input flex-1 min-w-[12rem]" aria-label="{% trans 'Search' %}">
     <button type="submit" class="btn-secondary btn-sm">{% trans "Search" %}</button>
   </form>
   <p class="text-sm text-ink-light">

@@ -16,8 +16,8 @@
 </div>
 
 <form method="get" class="mb-5 flex flex-wrap gap-3">
-  <input type="search" name="q" value="{{ search_query }}" class="form-input max-w-xs" placeholder="{% trans 'Search…' %}">
-  <select name="status" class="form-select max-w-xs">
+  <input type="search" name="q" value="{{ search_query }}" class="form-input max-w-xs" placeholder="{% trans 'Search…' %}" aria-label="{% trans 'Search' %}">
+  <select name="status" class="form-select max-w-xs" aria-label="{% trans 'Filter by status' %}">
     <option value="">{% trans "All statuses" %}</option>
     {% for val, label in status_choices %}
     <option value="{{ val }}" {% if status_filter == val %}selected{% endif %}>{{ label }}</option>
@@ -31,12 +31,12 @@
   <table class="dash-table">
     <thead>
       <tr>
-        <th>{% trans "Reference" %}</th>
-        <th>{% trans "Title" %}</th>
-        <th>{% trans "Type" %}</th>
-        <th>{% trans "Status" %}</th>
-        <th>{% trans "Starts" %}</th>
-        <th></th>
+        <th scope="col">{% trans "Reference" %}</th>
+        <th scope="col">{% trans "Title" %}</th>
+        <th scope="col">{% trans "Type" %}</th>
+        <th scope="col">{% trans "Status" %}</th>
+        <th scope="col">{% trans "Starts" %}</th>
+        <th scope="col"></th>
       </tr>
     </thead>
     <tbody>
